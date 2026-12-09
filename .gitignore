@@ -1,1 +1,16 @@
 .DS_Store
+
+# Maxfiy sozlamalar
+.env
+
+# Maven
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Loglar
+*.log
+logs/

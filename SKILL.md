@@ -15,7 +15,7 @@ description: "Loyiha 3: LMS — o‘quv markazi tizimi, Kundalik va Hemis kabi �
 
 ## Bosqichlar
 
-- [ ] **1. Tayyorgarlik va dizayn**
+- [x] **1. Tayyorgarlik va dizayn**
   - Ish: Loyiha skeleti, ERD (foydalanuvchi, guruh, jadval, davomat, baho), API shartnomasi.
   - Tayyor: ERD va endpointlar ro'yxati tasdiqlangan.
 - [ ] **2. Auth**
@@ -48,4 +48,8 @@ Topshirishdan oldin CLAUDE.md'dagi «Topshirish» va «Baholash» bo'limlari ban
 
 Bosqichlar davomida qabul qilingan muhim tanlovlar shu yerga sana bilan yoziladi.
 
-- (hali yo'q)
+- 2026-12-09 — Stack: Java 21, Spring Boot 3.5, Spring Data JPA (Hibernate), Flyway, PostgreSQL 16; kesh — Caffeine (ilova ichida, alohida server yo'q).
+- 2026-12-09 — Sxemani faqat Flyway boshqaradi (`ddl-auto: validate`); har bosqich o'z migratsiyasini qo'shadi (`refresh_tokens` — V2, 2-bosqich).
+- 2026-12-09 — Barcha rollar bitta `users` jadvalida; «dars» = guruh + sana (alohida jadval yo'q); davomat foizi = (PRESENT + LATE) / jami.
+- 2026-12-09 — Sozlamalar `.env`dan `spring.config.import=optional:file:.env[.properties]` orqali o'qiladi; birinchi admin `.env`dagi `ADMIN_LOGIN`/`ADMIN_PASSWORD`dan yaratiladi.
+- 2026-12-09 — Begona guruh: mavjud bo'lsa 403, mavjud bo'lmasa 404. Talaba endpointlarida id yo'q, talaba tokendan aniqlanadi.

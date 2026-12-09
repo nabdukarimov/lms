@@ -18,7 +18,7 @@ description: "Loyiha 3: LMS — o‘quv markazi tizimi, Kundalik va Hemis kabi �
 - [x] **1. Tayyorgarlik va dizayn**
   - Ish: Loyiha skeleti, ERD (foydalanuvchi, guruh, jadval, davomat, baho), API shartnomasi.
   - Tayyor: ERD va endpointlar ro'yxati tasdiqlangan.
-- [ ] **2. Auth**
+- [x] **2. Auth**
   - Ish: Login/chiqish, parol hash, JWT access + refresh, rol tekshiruvi (US-3.1).
   - Tayyor: Uch rol bilan kirish ishlaydi; ruxsatsiz so'rov 401/403 qaytaradi.
 - [ ] **3. Admin funksiyalari**
@@ -52,4 +52,6 @@ Bosqichlar davomida qabul qilingan muhim tanlovlar shu yerga sana bilan yoziladi
 - 2026-12-09 — Sxemani faqat Flyway boshqaradi (`ddl-auto: validate`); har bosqich o'z migratsiyasini qo'shadi (`refresh_tokens` — V2, 2-bosqich).
 - 2026-12-09 — Barcha rollar bitta `users` jadvalida; «dars» = guruh + sana (alohida jadval yo'q); davomat foizi = (PRESENT + LATE) / jami.
 - 2026-12-09 — Sozlamalar `.env`dan `spring.config.import=optional:file:.env[.properties]` orqali o'qiladi; birinchi admin `.env`dagi `ADMIN_LOGIN`/`ADMIN_PASSWORD`dan yaratiladi.
+- 2026-12-09 — Auth: access token — JWT HS256, 15 daqiqa (jjwt); refresh token — 256 bit tasodifiy satr, 7 kun, bazada faqat SHA-256 hash; har refresh'da rotatsiya (eski token bekor bo'ladi).
+- 2026-12-09 — Rol tekshiruvi URL bo'yicha (`/api/admin|teacher|student/**`), egalik — servis qatlamida. `UserDetailsServiceAutoConfiguration` o'chirilgan (standart parolni logga yozardi).
 - 2026-12-09 — Begona guruh: mavjud bo'lsa 403, mavjud bo'lmasa 404. Talaba endpointlarida id yo'q, talaba tokendan aniqlanadi.
